@@ -1,0 +1,6 @@
+{
+  "name": "EDITVERSE",
+  "description": "Master the Art of Video Editing. A futuristic PC video editing learning academy with structured courses, interactive visual labs, software guides, shortcut library, practical projects, and an AI tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #08090d;
+  --color-surface: #0f1117;
+  --color-surface-elevated: #141721;
+  --color-surface-hover: #1a1e2b;
+  --color-line: #1f2433;
+  --color-line-strong: #2d3448;
+
+  --color-purple-electric: #8b5cf6;
+  --color-violet-soft: #a78bfa;
+  --color-blue-accent: #3b82f6;
+}
+
+@layer base {
+  html {
+    background-color: #08090d;
+    color: #f4f5f8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #08090d;
+    color: #f4f5f8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ambient radial illumination kept restrained inside the 10% accent budget */
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 72% 28%, rgba(139, 92, 246, 0.2), transparent 70%),
+    radial-gradient(45% 45% at 22% 72%, rgba(59, 130, 246, 0.14), transparent 72%);
+}
+
+.accent-button {
+  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #3b82f6 100%);
+  box-shadow: 0 8px 28px -8px rgba(124, 58, 237, 0.55);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accent-button:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 32px -6px rgba(124, 58, 237, 0.7);
+  transform: translateY(-1px);
+}
+
+.accent-button:active {
+  transform: translateY(0);
+}
+
+.card-surface {
+  background-color: #0f1117;
+  border: 1px solid #1f2433;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-surface-interactive:hover {
+  background-color: #131620;
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+/* Custom hairline range sliders for Visual Learning Lab */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: #232838;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f4f5f8;
+  border: 2px solid #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f4f5f8;
+  border: 2px solid #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #24293a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #353d56;
+}
+
+/* Subtle compositor-only page entrance */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+  .accent-button,
+  .card-surface {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
